@@ -1,0 +1,443 @@
+/* Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* Header */
+
+.header {
+    background: #0f172a;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.status {
+    background: #1e293b;
+    color: #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #64748b;
+}
+
+/* Statistics Cards */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin: 15px 0 8px;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+}
+
+.total-card {
+    border-left: 5px solid #4f46e5;
+}
+
+.total-card h2 {
+    color: #4f46e5;
+}
+
+.email-card {
+    border-left: 5px solid #16a34a;
+}
+
+.email-card h2 {
+    color: #16a34a;
+}
+
+.phone-card {
+    border-left: 5px solid #9333ea;
+}
+
+.phone-card h2 {
+    color: #9333ea;
+}
+
+/* Contacts Section */
+
+.contacts-section {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #4f46e5;
+    color: white;
+    padding: 12px 20px;
+}
+
+.primary-btn:hover {
+    background: #4338ca;
+}
+
+.edit-btn {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 9px 15px;
+    margin-right: 6px;
+}
+
+.edit-btn:hover {
+    background: #bbf7d0;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 9px 15px;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 12px 20px;
+}
+
+.cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Search Bar */
+
+.search-container {
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+#search {
+    background: #f8fafc;
+}
+
+/* Contacts Table */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    color: #475569;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Empty State */
+
+#empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: #64748b;
+}
+
+#empty-state h3 {
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+/* Add and Edit Modal */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: modalOpen 0.2s ease;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 23px;
+}
+
+.close-btn {
+    background: transparent;
+    color: #64748b;
+    font-size: 28px;
+    padding: 0 5px;
+}
+
+.close-btn:hover {
+    color: #dc2626;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Toast Notifications */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #16a34a;
+    color: white;
+    padding: 15px 24px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: 0.3s;
+    z-index: 2000;
+    max-width: calc(100vw - 40px);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast.error {
+    background: #dc2626;
+}
+
+.toast.success {
+    background: #16a34a;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .contacts-section {
+        padding: 18px;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
+    .toast {
+        bottom: 20px;
+        right: 20px;
+    }
+}

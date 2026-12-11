@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub | Contact Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="brand">
+            <h1>ContactHub</h1>
+            <p>Contact Management System</p>
+        </div>
+        <span class="status">Contact Dashboard</span>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome">
+            <h2>Contact Dashboard</h2>
+            <p>Organize and manage all your contacts in one place.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-container">
+
+            <div class="stat-card total-card">
+                <span class="stat-icon">👥</span>
+                <h3>Total Contacts</h3>
+                <h2 id="total-contacts">0</h2>
+            </div>
+
+            <div class="stat-card email-card">
+                <span class="stat-icon">✉️</span>
+                <h3>With Email</h3>
+                <h2 id="email-contacts">0</h2>
+            </div>
+
+            <div class="stat-card phone-card">
+                <span class="stat-icon">📞</span>
+                <h3>With Phone</h3>
+                <h2 id="phone-contacts">0</h2>
+            </div>
+
+        </div>
+
+        <!-- Contact Section -->
+        <section class="contacts-section">
+
+            <div class="section-header">
+                <h2>All Contacts</h2>
+
+                <button class="primary-btn" onclick="showForm()">
+                    + Add Contact
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search contacts by name..."
+                >
+            </div>
+
+            <!-- Contacts Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contact-list"></tbody>
+                </table>
+            </div>
+
+            <div id="empty-state" hidden>
+                <h3>No contacts found</h3>
+                <p>Add a contact or try another search.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Add and Edit Contact Modal -->
+    <div id="contact-form" class="modal" style="display: none;">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="form-title">Add New Contact</h2>
+
+                <button
+                    class="close-btn"
+                    onclick="closeForm()"
+                    aria-label="Close form"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <input type="hidden" id="contact-id">
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter full name"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter phone number"
+                    maxlength="15"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="Enter address"
+                    maxlength="255"
+                >
+            </div>
+
+            <div class="modal-actions">
+
+                <button class="cancel-btn" onclick="closeForm()">
+                    Cancel
+                </button>
+
+                <button
+                    class="primary-btn"
+                    id="save-btn"
+                    onclick="saveContact()"
+                >
+                    Save Contact
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Notification -->
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>ContactHub | Built with Python, FastAPI & MySQL</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
